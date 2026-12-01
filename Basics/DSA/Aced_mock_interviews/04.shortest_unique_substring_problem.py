@@ -21,8 +21,8 @@ def get_shortest_unique_substring(arr: List[str], str: str) -> str:
     subStr = ""
     smallStr = ""
     # cnt = len(str)
-    while  j < len(str):  ### **************Important part
-        subStr += str[i:j+1]
+    while  j < len(str):  
+        subStr += str[i:j+1] ### **************Important part
 
         flag = True
         # check condition
