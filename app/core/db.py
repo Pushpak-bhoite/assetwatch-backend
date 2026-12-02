@@ -481,3 +481,12 @@ async def get_user_db(session: AsyncSession = Depends(get_db)):
     yield SQLAlchemyUserDatabase(session, User)
     
     
+# ================== DB Note =========================
+# Yes. Each request that uses `Depends(get_db)` gets a new `AsyncSession` from `async_session_maker()`.
+# The `yield` provides it to the request, and the `async with` closes it when the request finishes.
+
+# FastAPI normally reuses the same session within one request if `get_db` is requested multiple times.
+
+# ***** Also, creating a session doesn’t necessarily open a database connection
+# immediately; SQLAlchemy typically checks one out from the connection pool when needed.
+
