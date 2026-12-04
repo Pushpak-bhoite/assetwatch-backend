@@ -10,11 +10,11 @@
 # In this ex file's data won't be written in file until and unless we don't close file with file.close()
 # data stay's in buffer  
 # Run this same code on notebook, u will have diff output.
-#  ============================= Normal ==================================
+# #  ============================= Normal ==================================
 # file = open("book.txt", "w") 
 # file.write("Odyssey \n") 
 # file.write("A Lucifer \n")
-# # a = 1/0 # this causes err and in that case close never runs(bt with Context Manager "with" automatically handles close & so the text will be written in file ) 
+# # a = 1/0 # this causes ZeroDivisionError err and in that case close never runs(bt with Context Manager "with" automatically handles close & so the text will be written in file ) 
 # file.write("God Father \n")
 # file.close()
 
@@ -22,7 +22,7 @@
 # print(fileRead.read())
 # fileRead.close()
 
-# # ==============================  WITH  =================================================
+# # # ==============================  WITH  =================================================
 # with open("books.txt", "w") as file:
 #     file.write("hello\n")
 #     file.write("marvelous\n")
@@ -41,3 +41,15 @@ with open("book.txt", "r") as file:
         text = "\n".join(titles)
         fileWrite.write(text)
                 
+# ------------------------------------------
+
+def get_cup():
+    cup = []                 # One list object
+    yield cup                # Give the caller a reference to it
+    print("Cleaning up", cup)
+
+generator = get_cup()
+my_cup = next(generator)     # my_cup refers to the same list
+
+my_cup.append("chai")        # Modify that list
+next(generator, None)        # Resumes: prints "Cleaning up ['chai']"

@@ -1,4 +1,6 @@
 # Closures - is a function object that has access to variables in it's lexical scope, even that scope is no linger available. 
+
+# A closure in Python is a function that remembers variables from its outer (enclosing) function, even after the outer function has finished executing.
 # In simple lang = when an inner function remembers the var from it's outer function, even after the outer function has finished it's execution. 
 
 # =============== simple ex ====================
@@ -12,6 +14,23 @@ def outer_func():
 
 inner = outer_func()
 inner() # 10 
+# ====================
+
+
+def func_outer():
+  a = 10 
+  def inner_func():
+    nonlocal a 
+    a = a + 20
+    return a
+
+  return inner_func
+
+c = func_outer()
+print(c())
+
+
+
 
 # =============== Tech with tim (Hard to understand ) ==============
 def add(value) : 

@@ -490,3 +490,30 @@ async def get_user_db(session: AsyncSession = Depends(get_db)):
 # ***** Also, creating a session doesn’t necessarily open a database connection
 # immediately; SQLAlchemy typically checks one out from the connection pool when needed.
 
+# ------------------------------------------
+# Why Yield (generator) needed:
+
+# 1.async_session_maker() creates a session.
+# 2.async with enters the context and takes responsibility for cleanup.
+# 3.yield session gives the session to FastAPI and pauses get_db. The session remains open while the endpoint uses it.
+# 4.After the dependency is no longer needed, FastAPI resumes get_db. The async with block exits and closes the session, even if an exception occurred.
+# If you used return session inside the async with block, the block would exit and close the session before FastAPI handed it to the endpoint.
+
+
+# You could return a newly created session without async with, but then you’d need another mechanism to reliably close it. yield lets FastAPI manage that cleanup after the endpoint has used it.
+
+# async with manages the session’s lifetime; it doesn’t handle the request itself.
+
+
+# ---------------------Ex to compare working ------------------------
+# yield doesn’t keep a separate copy of the session. It gives FastAPI a reference to the same session object. The paused generator can still have a reference to it too.
+# def get_cup():
+#     cup = []                 # One list object
+#     yield cup                # Give the caller a reference to it
+#     print("Cleaning up", cup)
+
+# generator = get_cup()
+# my_cup = next(generator)     # my_cup refers to the same list
+
+# my_cup.append("chai")        # Modify that list
+# next(generator, None)        # Resumes: prints "Cleaning up ['chai']"
