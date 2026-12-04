@@ -1,65 +1,55 @@
 # https://www.aced.io/practice/prepare/insert-interval
 # i couldn't solve this problem yet 
 
-
 from typing import List
 
 def insert(intervals: List[List[int]], new_interval: List[int]) -> List[List[int]]:
-    if not intervals:
-        return [new_interval]
-
-    i = 0
     result = []
-    store_index = 0
-    flag = False
-    n = len(intervals)
-
-    if new_interval[0] < intervals[0][0] :
-        print("======if")
-        intervals.insert(0, new_interval)
-        return intervals
-    elif new_interval[0] > intervals[-1][1]:
-        # result =  intervals.insert(-1, new_interval)
-        print(intervals)
-        intervals.append( new_interval)
-        print("======else")
-        return intervals
-
-
-    while i <  n :
-        if new_interval[0] >= intervals[i][0] and  new_interval[0] <= intervals[i][1]:
-            result.append([intervals[i][0]])
-            store_index = i
-            i += 1
-            print("result->", result)
-            while i < n:
-                if new_interval[1] < intervals[i][0]:
-                    
-                    print("result-while->", result)
-                    break
-                if new_interval[1] >= intervals[i][0] and new_interval[1] <= intervals[i][1]:
-                    result[store_index].append(intervals[i][1])
-                    flag = True
-                    i += 1
-                    print("break->", i)
-                    break
-                else:
-                    i += 1
-
+    for interval in intervals:
+        if interval[0] > new_interval[1]:
+            result.append(new_interval)
+            
+            new_interval = interval 
+        elif interval[1] < new_interval[0]: 
+            result.append(interval) 
         else :
-            print(i)
-            result.append(intervals[i])
-            i += 1
+            new_interval[0] = min(interval[0], new_interval[0])
+            new_interval[1] = max(interval[1], new_interval[1])
+    result.append(new_interval)
+    return result 
 
-    if flag == False:
-        
-        # second_idx = intervals[store_index][1]
-        result[store_index].append(new_interval[1])
-    return result
-# debug your code below
-intervals = [[3,5]]
-new_interval =  [1,2]
-print(insert(intervals, new_interval))
+intervals = [[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]]
+new_interval = [4, 8]
+# Output: [[1, 2], [3, 10], [12, 16]]
+print(insert(intervals, new_interval)) 
+
+
+
+
+
+
+
+print("----------------------------------------------------")
+# It's abt mutable and immutable objects - integers are immutable, list, dict, set are mutable 
+# bt still there is catch in mutable, where we assign value to reference and some time we access it and update it. 
+# Ex: 
+a = [5]
+b = a
+# a = [3, 5]   #try uncommenting this line, here we are assigning new reference to var a, so we have lost the previous reference 
+a[0] = [222]
+print(a)
+print(b)
+
+# new_arr = [3, 4]
+# result = []
+
+# result.append(new_arr) 
+
+
+# new_arr[0] = 222 # if we change this line with - new_arr = [222, 333], then in values `result` wont change, becoz 
+
+# print(result)
+# print(new_arr)
 
 
 
