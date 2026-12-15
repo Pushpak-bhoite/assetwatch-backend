@@ -23,11 +23,13 @@ async def task4():
 
 async def main():
   
+    for i in range(100000000000):
+        b = i + 1
     print("3")
-    await asyncio.sleep(2) #when main() reaches here, it gives control to event loop
+    # await asyncio.sleep(2) #when main() reaches here, it gives control to event loop
     print("****sleep complete*****")
-    await asyncio.create_task(task1())   
-    
+    await asyncio.create_task(task1())  
+     
     t1 = asyncio.create_task(task2())   
     t2 = asyncio.create_task(task2())   
     asyncio.create_task(task3())   # this createTask doesn't have await but still it completes,becoz there is await with gather below which keeps main alive for 3sec & task3 happens to take same time (3sec) as task1 ans task2
@@ -40,7 +42,7 @@ async def main():
 asyncio.run(main())
 
 
-                #     asyncio.run(main()) #basically event loop gets creates when we use asyncio.run, with normal func it doesn't gets created  
+                #     asyncio.run(main()) # basically event loop gets created when we use asyncio.run, with normal func it doesn't gets created  
                 #             │
                 #             ▼
                 #  ┌─────────────────────┐

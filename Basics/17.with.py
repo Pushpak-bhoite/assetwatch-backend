@@ -1,3 +1,4 @@
+# with - It's a context manager - with in Python is used to manage resources automatically, such as files, database connections, and locks.
 # EX: "with" helps us connect to db, bt in case anything happens then it can rollback or undo the changes 
 
 # -------------------------------

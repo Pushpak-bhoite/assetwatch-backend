@@ -16,7 +16,8 @@ async def func3():
     print("func 3")
     
 async def main():
-    await func1()  ## since func1 is itself async, calling it return coroutine object. 
+    f1 = await func1()  ## since func1 is itself async, calling it return coroutine object. 
+    print("f1--->", f1)
     await func2()
     await func3()
     
@@ -24,7 +25,6 @@ asyncio.run(main())
 
 # so  both awaits are serving diff purposes 
 # func1()
-
 
 import asyncio
 

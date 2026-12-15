@@ -2,6 +2,7 @@
 import asyncio
 
 import aiohttp
+import rich
 # To avoid crash, use try except or return_exception=True
 
 async def get_user1() :
@@ -30,13 +31,12 @@ async def get_user3():
             return result
 
 async def main():
-    # execution(if we have use return_exceptions=True or try/except in that func). Otherwise it crashes
+    # execution(if we have used return_exceptions=True or try/except in that func). Otherwise it crashes
     # So simply gather isn't good at err handling & it does cancels other coroutines if one of them were to fail
     # gather does not handle errs, if any one of api fails then it does not abort whole 
     result = await asyncio.gather(get_user1(), get_user2(), get_user3(), return_exceptions=True) 
     
     for i, res in enumerate(result):
-        print(f"res[{i}] => ", res)
-
+        rich.print(f"res[{i}] => ", res) 
     
 asyncio.run(main())
