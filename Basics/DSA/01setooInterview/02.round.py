@@ -41,12 +41,15 @@
 # ------
 # user_id
 # event_time
-# event_type[6:14 PM]====================
+# event_type
+# ====================
 # raw_list = [1, [2, [3, 4], 5], 6]
-# output =  [1, 2, 3, 4, 5, 6][6:15 PM]raw_list= [3, 2, 2, 1, 2, 3, 0, 4]
-# output=5[6:15 PM][0,2,3,4,8,9]
-# [6:15 PM][0,1,2,6,7,8,9,5]
-# [6:15 PM]Technical panel member will mostly evaluate you on the below parameters:
+# output =  [1, 2, 3, 4, 5, 6]
+# raw_list= [3, 2, 2, 1, 2, 3, 0, 4]
+# output=5
+# [0,2,3,4,8,9]
+# [0,1,2,6,7,8,9,5]
+# Technical panel member will mostly evaluate you on the below parameters:
 
 # Basic fundamentals-
 
